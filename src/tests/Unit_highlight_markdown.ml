@@ -79,9 +79,21 @@ let test_multiline () =
       Alcotest.(check int) (Printf.sprintf "line of %S" s) !line pos.l;
     String.iter (fun c -> if c = '\n' then incr line) s)
 
+(* claude: regression test: a fenced code block not closed before the
+ * end of the file made the lexer loop forever at EOF (returning empty
+ * TCodeLine tokens), freezing codemap when it rendered such a file.
+ *)
+let test_unclosed_fence () =
+  let file = Filename.concat tests_path "unclosed_fence.md" in
+  let tokens = highlight "unclosed_fence.md" in
+  let content = UFile.Legacy.read_file file in
+  let rebuilt = tokens |> List.map (fun (s, _, _) -> s) |> String.concat "" in
+  Alcotest.(check string) "tokens cover the file" content rebuilt
+
 let tests =
   Testo.categorize "Highlight_markdown"
     [
       t "simple.md" test_simple;
       t "multiline.md" test_multiline;
+      t "unclosed_fence.md" test_unclosed_fence;
     ]
