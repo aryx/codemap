@@ -1,4 +1,13 @@
 
+* 0.3 (Q4 2026) (Makefile/mkfile/Buildfile)
+
+** languages
+- support for highlighting Makefiles: GNU make's Makefile, Plan 9 mk's
+  mkfile, and tiny-build's Buildfile, with rule targets and variables
+  shown as entities, using a new hand-written parser in
+  semgrep-pfff-langs/languages-build/makefile/
+  (Thx Claude)
+
 * 0.2 (Q1 2026) (configure, test infra, MarkDown/Yaml, Haskell/Zig)
 # start to use Claude
 
