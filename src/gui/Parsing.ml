@@ -80,6 +80,8 @@ type ast =
   (* documentation *)
   | Noweb of Parse_nw.program_and_tokens
   | Markdown of (AST_markdown.program, Token_markdown.token) Parsing_result.t
+  (* build *)
+  | Makefile of (AST_makefile.program, Token_makefile.token) Parsing_result.t
   (* less? | Org of Org_mode.org ? *)
 
 let _hmemo_file = Hashtbl.create 101
@@ -454,6 +456,16 @@ let tokens_with_categ_of_file (file : string) hentities =
               (fun file -> Markdown (Parse_markdown.parse file))
               (function
               | Markdown {Parsing_result. ast; tokens; _} -> (ast, tokens)
+              | _ -> raise Impossible))} in
+      tokens_with_categ_of_file_helper ph_with_cache
+        file prefs hentities
+
+  | FT.Config (FT.Makefile) ->
+      let ph_with_cache =
+        { PH.makefile with parse = (parse_cache
+              (fun file -> Makefile (Parse_makefile.parse file))
+              (function
+              | Makefile {Parsing_result. ast; tokens; _} -> (ast, tokens)
               | _ -> raise Impossible))} in
       tokens_with_categ_of_file_helper ph_with_cache
         file prefs hentities

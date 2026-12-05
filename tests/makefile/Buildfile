@@ -1,0 +1,16 @@
+# tiny-build's Buildfile
+PROGS = sh rc emacs
+TINY =
+ML = ${TINY}ml
+
+all: ${PROGS:%=%.texe} kernel
+
+#############################################################################
+# How each kind of file is made
+#############################################################################
+&.o: &.ml $STDLIB
+	$ML -c -o $target $stem.ml
+%.tmi: %.o
+
+kernel: all.o
+	$ML -o $target $prereq

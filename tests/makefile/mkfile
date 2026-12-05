@@ -1,0 +1,14 @@
+# The libraries that every program links.
+TOP=..
+<$TOP/mkfiles/mkconfig
+PLATFORMS=`{if(~ $OS plan9) echo draw software; if not echo ppm}
+LIBS=lib_core ${PLATFORMS:%=lib_playground/platforms/%}
+
+all:V: $STDOBJS libs
+
+# a unit is in one of these directories
+$L/%.$O: core/%.ml
+	$ML $STDI -o $target core/$stem.ml
+
+libs:V: ${LIBS:%=%.dir}
+	echo 'done' # an rc comment
