@@ -7,6 +7,10 @@
   shown as entities, using a new hand-written parser in
   semgrep-pfff-langs/languages-build/makefile/
   (Thx Claude)
+- support for highlighting Prolog, and the Datalogs written in its
+  syntax (.dl, .logic), with predicates shown as entities, using a new
+  hand-written parser in semgrep-pfff-langs/languages/prolog/
+  (Thx Claude)
 
 * 0.2 (Q1 2026) (configure, test infra, MarkDown/Yaml, Haskell/Zig)
 # start to use Claude

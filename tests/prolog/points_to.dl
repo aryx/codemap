@@ -1,0 +1,22 @@
+%*******************************************************************************
+% Prelude
+%*******************************************************************************
+% A small Andersen's analysis, in mini-datalog's syntax.
+
+% ---- the facts
+assign(p, q).
+assign_address(q, 'main.x').
+assign_address(r, 'main.y').
+size(buf, 0x10).
+
+% ---- the rules
+point_to(V, L) :- assign_address(V, L).
+point_to(V, L) :- assign(V, W), point_to(W, L).
+alias(X, Y) :- point_to(X, L), point_to(Y, L), X \= Y.
+unique(V) :- point_to(V, _), \+ alias(V, _).
+lonely(V) :- point_to(V, L), not shared(L), V \= star.
+shared(L) :- point_to(V, L), point_to(W, L), V \= W.
+
+/* a query, two ways */
+?- point_to(p, L).
+point_to(A, B)?

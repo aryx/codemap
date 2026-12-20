@@ -13,6 +13,7 @@ let main (_caps : Cap.all_caps) : unit =
         Unit_highlight_zig.tests;
         Unit_highlight_markdown.tests;
         Unit_highlight_makefile.tests;
+        Unit_highlight_prolog.tests;
         Unit_highlight_yaml.tests;
       ])
 

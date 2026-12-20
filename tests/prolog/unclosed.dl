@@ -1,0 +1,3 @@
+broken(X :- foo(X.
+ok(1).
+'never closed.

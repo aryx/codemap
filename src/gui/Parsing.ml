@@ -82,6 +82,8 @@ type ast =
   | Markdown of (AST_markdown.program, Token_markdown.token) Parsing_result.t
   (* build *)
   | Makefile of (AST_makefile.program, Token_makefile.token) Parsing_result.t
+  (* logic *)
+  | Prolog of (AST_prolog.program, Token_prolog.token) Parsing_result.t
   (* less? | Org of Org_mode.org ? *)
 
 let _hmemo_file = Hashtbl.create 101
@@ -466,6 +468,17 @@ let tokens_with_categ_of_file (file : string) hentities =
               (fun file -> Makefile (Parse_makefile.parse file))
               (function
               | Makefile {Parsing_result. ast; tokens; _} -> (ast, tokens)
+              | _ -> raise Impossible))} in
+      tokens_with_categ_of_file_helper ph_with_cache
+        file prefs hentities
+
+  (* claude: Prolog, and the Datalogs written in its syntax (.dl, .logic) *)
+  | FT.PL (FT.Prolog _) ->
+      let ph_with_cache =
+        { PH.prolog with parse = (parse_cache
+              (fun file -> Prolog (Parse_prolog.parse file))
+              (function
+              | Prolog {Parsing_result. ast; tokens; _} -> (ast, tokens)
               | _ -> raise Impossible))} in
       tokens_with_categ_of_file_helper ph_with_cache
         file prefs hentities

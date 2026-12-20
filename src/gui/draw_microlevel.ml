@@ -92,7 +92,7 @@ let use_fancy_highlighting file =
     | FT.PL (FT.Python)
     | FT.PL (FT.Csharp)
     | FT.PL (FT.Java)
-    (*    | FT.PL (FT.Prolog _) *)
+    | FT.PL (FT.Prolog _)
     | FT.PL (FT.Erlang)
     | FT.PL (FT.Rust)
     | FT.PL (FT.Zig)
